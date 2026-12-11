@@ -10,7 +10,7 @@ A small Python application for generating, analysing and visualising Kauffman's 
 - Fitness evaluation for binary genotypes.
 - Exhaustive enumeration for small landscapes.
 - Identification of one-bit-flip local optima and the global optimum.
-- Fitness distributions, summary statistics and a simple ruggedness measure.
+- A 2D Gray-code fitness map and 3D surface, plus fitness distributions, summary statistics and a simple ruggedness measure.
 - Streamlit interface for interactive exploration.
 
 ## NK model
@@ -96,7 +96,7 @@ Exhaustive analysis requires O(2^N) evaluations. The application limits exhausti
 
 - `nk_landscape/landscape.py`: landscape generation and fitness evaluation.
 - `nk_landscape/analysis.py`: exhaustive analysis and summary metrics.
-- `nk_landscape/visualisation.py`: plotting helpers.
+- `nk_landscape/visualisation.py`: 2D/3D landscape maps and statistical plotting helpers.
 - `app.py`: Streamlit user interface.
 - `tests/`: automated unit tests.
 - `pyproject.toml`: package metadata, build configuration and optional dependencies.
