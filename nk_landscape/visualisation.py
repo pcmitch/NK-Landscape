@@ -94,11 +94,12 @@ def fitness_landscape_map(
     colorbar.set_label("Fitness")
 
     if analysis is not None:
+        local_optimum_set = set(analysis.local_optima)
         local_positions = {
             genotype: (col, row)
             for row, genotype_row in enumerate(genotypes)
             for col, genotype in enumerate(genotype_row)
-            if genotype in set(analysis.local_optima)
+            if genotype in local_optimum_set
         }
         if local_positions:
             xs, ys = zip(*local_positions.values())
