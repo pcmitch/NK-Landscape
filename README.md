@@ -23,23 +23,59 @@ F(x) = \frac{1}{N}\sum_{i=1}^{N} f_i(x_i, x_{i_1}, \ldots, x_{i_K}).
 
 The default implementation uses independent uniformly distributed contribution tables. The interaction structure and contribution tables are fixed after a landscape is generated.
 
-## Quick start
+## Development installation (recommended)
 
 Python 3.10 or later is recommended.
 
 ```bash
 git clone https://github.com/pcmitch/NK-Landscape.git
 cd NK-Landscape
-python -m venv .venv
+
+# Create and activate an isolated environment
+python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\\Scripts\\activate
-pip install -r requirements.txt
+
+# Install the package in editable mode, plus the app and developer tools
+python -m pip install --upgrade pip
+python -m pip install -r requirements-dev.txt
+```
+
+The editable install means changes to files in `nk_landscape/` are immediately available to Python without reinstalling the package. Restart or allow Streamlit to reload after changing application code.
+
+Start the interactive application:
+
+```bash
 streamlit run app.py
 ```
 
-Run the tests:
+Then open the local URL printed by Streamlit (normally http://localhost:8501).
+
+## Runtime-only installation
+
+To install the package and its core dependency without development tools:
 
 ```bash
-python -m unittest discover -s tests -v
+python -m pip install .
+```
+
+To install the Streamlit application dependencies as well:
+
+```bash
+python -m pip install ".[app]"
+```
+
+Alternatively, `requirements.txt` remains available for installing the application dependencies into an environment without installing the package itself:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Tests
+
+With the development environment installed:
+
+```bash
+python -m pytest
 ```
 
 ## Python API
@@ -54,7 +90,7 @@ summary = landscape.analyse_exhaustive()
 print(summary.global_optimum, summary.local_optima_count)
 ```
 
-Exhaustive analysis requires O(2^N) evaluations. The application limits exhaustive enumeration to N <= 20 by default; use smaller N for responsive interactive analysis.
+Exhaustive analysis requires O(2^N) evaluations. The application limits exhaustive enumeration to N <= 16 by default; use smaller N for responsive interactive analysis.
 
 ## Project layout
 
@@ -63,6 +99,8 @@ Exhaustive analysis requires O(2^N) evaluations. The application limits exhausti
 - `nk_landscape/visualisation.py`: plotting helpers.
 - `app.py`: Streamlit user interface.
 - `tests/`: automated unit tests.
+- `pyproject.toml`: package metadata, build configuration and optional dependencies.
+- `requirements-dev.txt`: editable development install.
 
 ## Notes
 
