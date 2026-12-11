@@ -1,6 +1,12 @@
 import unittest
 
+import numpy as np
+
 from nk_landscape import NKLandscape, analyse_exhaustive
+from nk_landscape.visualisation import (
+    fitness_landscape_map,
+    fitness_landscape_surface,
+)
 
 
 class TestNKLandscape(unittest.TestCase):
@@ -36,6 +42,24 @@ class TestNKLandscape(unittest.TestCase):
         self.assertGreaterEqual(result.local_optima_count, 1)
         self.assertLessEqual(result.local_optima_count, 32)
         self.assertEqual(len(result.global_optimum), 5)
+
+    def test_2d_landscape_map_has_fitness_image(self):
+        landscape = NKLandscape(4, 2, seed=11)
+        _, fitnesses = landscape.enumerate_fitness()
+        result = analyse_exhaustive(landscape)
+        fig = fitness_landscape_map(landscape, fitnesses, result)
+        image = fig.axes[0].images[0]
+        self.assertEqual(image.get_array().shape, (4, 4))
+        np.testing.assert_allclose(
+            np.sort(image.get_array().ravel()),
+            np.sort(fitnesses),
+        )
+
+    def test_3d_surface_is_created(self):
+        landscape = NKLandscape(4, 1, seed=12)
+        _, fitnesses = landscape.enumerate_fitness()
+        fig = fitness_landscape_surface(landscape, fitnesses)
+        self.assertEqual(len(fig.axes), 2)  # 3D axes and colour bar
 
 
 if __name__ == "__main__":
