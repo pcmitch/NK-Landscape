@@ -1,0 +1,2 @@
+# Editable install with the Streamlit application and development tools.
+-e .[app,dev]
